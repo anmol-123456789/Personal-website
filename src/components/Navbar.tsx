@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Moon, Sun, Sliders, Search, Compass, FolderGit2, BookOpen, Clock, Mail } from 'lucide-react';
+import { Sparkles, Moon, Sun, Search, Compass, FolderGit2, BookOpen, Clock, Mail } from 'lucide-react';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Actions (Cmd+K, Customizer, Theme Toggle) */}
+        {/* Actions (Cmd+K, Theme Toggle) */}
         <div className="flex items-center gap-2.5">
           <button
             onClick={onOpenCommandPalette}
@@ -91,15 +91,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/70 font-mono">
               ⌘K
             </kbd>
-          </button>
-
-          <button
-            onClick={onOpenCustomizer}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-wider text-white/70 bg-[#141414] hover:bg-white hover:text-black transition cursor-pointer border border-white/10 hover:border-white"
-            title="Customize your name, links, and bio"
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline text-[11px]">Edit Profile</span>
           </button>
 
           <button
