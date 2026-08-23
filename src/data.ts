@@ -1,240 +1,257 @@
 import { UserProfile, TechDomain, Project, Note } from './types';
 
 export const initialProfile: UserProfile = {
-  name: 'Amal Krishna',
-  nickname: 'amal',
-  role: 'B.Tech CSE Student & Tech Explorer',
+  name: 'Anmol Nambiar',
+  nickname: 'anmol',
+  role: 'B.Tech CSE Student | Cybersecurity & Innovation Enthusiast',
   college: 'St. Thomas College of Engineering and Technology, Kannur',
   degree: 'B.Tech Computer Science & Engineering',
-  batch: 'Batch of 2025–2029',
+  batch: 'Batch of 2026–2030',
   location: 'Kannur, Kerala, India',
-  statusTag: 'Exploring tech disciplines · Semester 1',
-  email: 'contact.bassboost.yt@gmail.com',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
-  twitter: 'https://x.com',
-  bioShort: 'First-year computer science undergrad at St. Thomas Kannur. Treating B.Tech not as a fixed destination, but as a four-year launchpad to experiment, break things, build real software, and find my true obsession in tech.',
+  statusTag: 'Cybersecurity & CTF · Semester 1',
+  email: '3donlinestudios@gmail.com',
+  github: 'https://github.com/anmol-123456789',
+  linkedin: 'https://linkedin.com/in/anmol-nambiar-4188b53a2',
+  twitter: 'https://x.com/yourhandle',
+  bioShort: 'First-year Computer Science student at St. Thomas College, Kannur. National finalist at MOE & AICTE Student Innovation Marathon. Rajya Puraskar scout awardee. Passionate about cybersecurity, CTFs, and building impactful tech solutions.',
   manifesto: [
-    'B.Tech is a sandbox, not a syllabus checklist. The real learning happens outside classroom walls.',
-    'Build things in public. Even small CLI scripts and buggy prototypes teach 10x more than passive tutorials.',
-    'Depth follows breadth. I am actively testing different domains (web, AI, low-level systems, cloud) to find what truly excites me.',
-    'Focus on craftsmanship over complexity. Clean code, minimal aesthetics, and deliberate problem-solving.'
+    'B.Tech is a sandbox, not a syllabus checklist. Real learning happens outside the classroom.',
+    'Build things in public. Every project teaches 10x more than passive tutorials.',
+    'Cybersecurity is about understanding systems deeply—not just attacking them.',
+    'Craftsmanship over complexity: clean code, deliberate design, continuous improvement.'
   ],
   currentlyReading: {
-    title: 'The Pragmatic Programmer',
-    author: 'David Thomas & Andrew Hunt',
-    note: 'Learning the mindset of pragmatic craft and debugging early in my engineering journey.'
+    title: 'The Web Application Hacker\'s Handbook',
+    author: 'Dafydd Stuttard & Marcus Pinto',
+    note: 'Building a strong foundation in web security and common vulnerabilities.'
   },
   nowFocus: {
-    coding: ['C Programming fundamentals', 'TypeScript & React', 'Linux Shell & Git'],
-    exploring: ['How LLMs work under the hood', 'Modern Web Architecture', 'Computer Architecture & memory'],
-    campusLife: 'Settling into STM Kannur campus life, lab sessions, and building an informal peer hack circle.',
-    weeklyGoal: 'Ship 1 mini tool each weekend and publish raw learning notes to my digital garden.'
+    coding: ['C Programming fundamentals', 'TypeScript & React', 'Linux & Shell scripting'],
+    exploring: ['Web application security', 'CTF challenge patterns', 'Cryptography basics'],
+    campusLife: 'Getting involved in STM Kannur tech community and building a peer learning group.',
+    weeklyGoal: 'Solve CTF challenges and document learnings in my digital garden.'
   }
 };
 
 export const initialDomains: TechDomain[] = [
   {
-    id: 'web-engineering',
-    name: 'Modern Web & Full-Stack Systems',
-    category: 'Application Engineering',
+    id: 'cybersecurity',
+    name: 'Cybersecurity & Ethical Hacking',
+    category: 'Security',
     status: 'Active Tinkering',
     excitementLevel: 5,
-    summary: 'Building ultra-fast, responsive web interfaces and distributed backend APIs.',
-    whyInterested: 'Web is the fastest distribution channel on earth. You write code, hit deploy, and anyone worldwide with a URL can use what you made.',
-    currentMilestone: 'Mastering React 19, TypeScript strict mode, Tailwind design systems, and building REST/GraphQL endpoints.',
-    toolsAndTopics: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Next.js / Vite', 'PostgreSQL / Supabase'],
-    resources: ['Full Stack Open (University of Helsinki)', 'Frontend Masters', 'Josh Comeau CSS/React articles']
+    summary: 'Exploring web security, cryptography, and penetration testing methodologies.',
+    whyInterested: 'Understanding how systems break is the best way to learn how to build them securely.',
+    currentMilestone: 'Mastering OWASP Top 10, solving CTF challenges, and learning network security.',
+    toolsAndTopics: ['Wireshark', 'Burp Suite', 'Nmap', 'Cryptography', 'OWASP Top 10'],
+    resources: ['OverTheWire Bandit', 'PortSwigger Web Security Academy', 'HackTheBox']
+  },
+  {
+    id: 'web-engineering',
+    name: 'Modern Web & Full-Stack Development',
+    category: 'Application Engineering',
+    status: 'Active Tinkering',
+    excitementLevel: 4,
+    summary: 'Building fast, responsive web interfaces and backend APIs.',
+    whyInterested: 'Web development is the fastest way to ship software to the world.',
+    currentMilestone: 'Building with React 19, TypeScript, Tailwind CSS, and Node.js.',
+    toolsAndTopics: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Vite'],
+    resources: ['Full Stack Open', 'Frontend Masters', 'React Documentation']
+  },
+  {
+    id: 'low-level-systems',
+    name: 'Low-Level Systems & C Programming',
+    category: 'Computer Science Core',
+    status: 'Foundational',
+    excitementLevel: 4,
+    summary: 'Understanding memory management, pointers, and operating system fundamentals.',
+    whyInterested: 'Strong fundamentals in C and systems programming build better engineers.',
+    currentMilestone: 'Mastering pointers, dynamic memory allocation, and data structures in C.',
+    toolsAndTopics: ['C (C11/C17)', 'GDB Debugger', 'Valgrind', 'Linux Syscalls'],
+    resources: ['CS50x', 'Beej\'s Guide to C', 'Operating Systems: Three Easy Pieces']
   },
   {
     id: 'ai-llms',
     name: 'AI, LLMs & Intelligent Agents',
     category: 'Artificial Intelligence',
-    status: 'Deeply Curious',
-    excitementLevel: 5,
-    summary: 'Understanding foundation models, local inference, embeddings, and building agentic workflows.',
-    whyInterested: 'Software engineering is undergoing a generational shift. Learning how to build AI-augmented systems and understand the underlying math is essential.',
-    currentMilestone: 'Experimenting with Gemini API, Ollama on local machine, vector embeddings, and LangChain/LlamaIndex paradigms.',
-    toolsAndTopics: ['Google GenAI SDK', 'Python', 'PyTorch basics', 'Vector DBs', 'Ollama / Local LLMs', 'Prompt Engineering'],
-    resources: ['Andrej Karpathy Neural Networks Zero to Hero', 'Fast.ai Practical Deep Learning', 'DeepLearning.AI short courses']
-  },
-  {
-    id: 'low-level-systems',
-    name: 'Low-Level Systems, C & Operating Systems',
-    category: 'Computer Science Core',
-    status: 'Foundational',
-    excitementLevel: 4,
-    summary: 'Understanding how hardware actually executes instructions, memory allocation, pointers, and kernel syscalls.',
-    whyInterested: 'As a CSE student at STM Kannur, this forms the bedrock. If you understand memory and OS primitives, high-level abstraction becomes intuitive.',
-    currentMilestone: 'Mastering pointers, memory layouts (stack vs heap), structs, and writing custom data structures in C.',
-    toolsAndTopics: ['C (C11/C17)', 'GDB Debugger', 'Valgrind', 'Makefiles', 'Linux Syscalls', 'Rust (Next on list)'],
-    resources: ['CS50x Harvard', 'Beej’s Guide to C Programming', 'Operating Systems: Three Easy Pieces']
-  },
-  {
-    id: 'cloud-devops',
-    name: 'Cloud, Containers & DevOps Tooling',
-    category: 'Infrastructure',
-    status: 'Dipping Toes',
-    excitementLevel: 4,
-    summary: 'Automating builds, Docker containerization, CI/CD pipelines, and cloud deployment.',
-    whyInterested: 'Writing code on localhost is only step one; shipping it reliably to production with zero downtime is what makes software resilient.',
-    currentMilestone: 'Containerizing Node.js/Python apps with Docker, understanding reverse proxies (Nginx), and GitHub Actions.',
-    toolsAndTopics: ['Docker', 'GitHub Actions', 'Linux Server admin', 'Cloud Run / AWS Free Tier', 'Nginx', 'Vercel'],
-    resources: ['Docker Mastery by Bret Fisher', 'DevOps Roadmap by roadmap.sh', 'TechWorld with Nana']
-  },
-  {
-    id: 'ui-ux-craft',
-    name: 'UI/UX Design & Aesthetic Product Craft',
-    category: 'Product & Design',
-    status: 'Active Tinkering',
-    excitementLevel: 5,
-    summary: 'Crafting minimalist, high-contrast, distraction-free user interfaces and micro-interactions.',
-    whyInterested: 'Most tech websites are cluttered and clunky. Great engineering combined with tasteful design is a superpower for an indie builder.',
-    currentMilestone: 'Studying typography scales, optical spacing, dark mode color science, and fluid motion transitions.',
-    toolsAndTopics: ['Figma', 'Tailwind CSS', 'Framer Motion / Motion', 'Design Systems', 'Micro-copywriting'],
-    resources: ['Refactoring UI', 'Laws of UX', 'Dieter Rams Ten Principles of Good Design']
-  },
-  {
-    id: 'cybersecurity',
-    name: 'Computer Networks & Security Basics',
-    category: 'Infrastructure & Security',
-    status: 'On Radar',
+    status: 'Curious',
     excitementLevel: 3,
-    summary: 'Exploring network protocols (TCP/IP, HTTP/3), cryptography primitives, and application security.',
-    whyInterested: 'Understanding how data travels across wires and how to protect systems against common vulnerabilities.',
-    currentMilestone: 'Packet inspection with Wireshark, learning HTTP headers, and playing beginner CTF challenges.',
-    toolsAndTopics: ['Wireshark', 'Burp Suite (Basics)', 'Nmap', 'Cryptography concepts', 'OWASP Top 10'],
-    resources: ['OverTheWire Bandit wargame', 'NetworkChuck tutorials', 'Professor Messer Security+']
+    summary: 'Understanding foundation models and building AI-augmented tools.',
+    whyInterested: 'AI is transforming software engineering—knowing how to leverage it is essential.',
+    currentMilestone: 'Experimenting with Gemini API, Python, and prompt engineering.',
+    toolsAndTopics: ['Google GenAI SDK', 'Python', 'Ollama', 'Prompt Engineering'],
+    resources: ['Fast.ai', 'DeepLearning.AI', 'Andrej Karpathy\'s lectures']
   }
 ];
 
 export const initialProjects: Project[] = [
   {
-    id: 'launchpad-site',
-    title: 'Personal Digital Garden & Launchpad',
-    tagline: 'Minimalist personal website built with React 19, Tailwind v4, and dynamic launchpad features.',
-    description: 'Designed from scratch with an anti-slop, clean editorial layout to document my 4-year journey at St. Thomas Kannur. Includes an interactive Tech Radar, live profile editor, and learning journal.',
+    id: 'moae-aicte-pitch',
+    title: 'MOE & AICTE Student Innovation Marathon',
+    tagline: 'National Finalist – Pitched innovative tech solution at national level',
+    description: 'Selected as a national finalist in the Ministry of Education & AICTE Student Innovation Marathon. Competed against thousands of teams and presented a tech-driven solution to a panel of industry experts.',
     stage: 'Shipped',
-    category: 'Web & Design',
-    techStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Motion'],
-    githubUrl: 'https://github.com',
+    category: 'Innovation & Pitching',
+    techStack: ['Problem Solving', 'Prototyping', 'Presentation'],
     liveUrl: '#',
     highlights: [
-      'Zero-clutter high-contrast minimalist typography',
-      'Interactive Tech Radar to visually track field explorations',
-      'In-browser configuration manager with local persistence and JSON export',
-      'Integrated digital garden for micro-notes and college reflections'
+      'Top finalist among thousands of teams nationally',
+      'Presented to industry experts and academic leaders',
+      'Developed proof-of-concept for an innovative solution'
     ],
     featured: true
   },
   {
-    id: 'c-memory-cli',
-    title: 'CLI Memory Inspector & Task Engine',
-    tagline: 'A lightweight C terminal tool to practice pointer arithmetic and dynamic structs.',
-    description: 'Built during first semester CSE lab exploration to step outside standard textbook problems. Manages dynamic task lists with custom malloc/free memory tracking to detect leaks.',
+    id: 'inctf-cybersecurity',
+    title: 'InCTF Cybersecurity Challenge',
+    tagline: 'India\'s premier Capture The Flag competition participant',
+    description: 'Actively participated in InCTF, India\'s leading cybersecurity competition. Solved challenges across web security, cryptography, and binary exploitation.',
     stage: 'Active Build',
-    category: 'Systems & C',
-    techStack: ['C', 'Makefile', 'Valgrind', 'Linux GCC'],
-    githubUrl: 'https://github.com',
+    category: 'Cybersecurity',
+    techStack: ['Web Security', 'Cryptography', 'Binary Exploitation'],
+    githubUrl: 'https://github.com/anmol-123456789',
     highlights: [
-      'Custom dynamic array allocation and linked list implementations',
-      'Zero memory leaks verified using Valgrind on Linux',
-      'Fast keyboard-driven terminal interactive interface'
+      'Solved multiple web security and cryptography challenges',
+      'Learned practical vulnerability assessment and exploitation',
+      'Collaborated effectively in a competitive team environment'
     ],
     featured: true
   },
   {
-    id: 'stm-campus-hub',
-    title: 'STM Companion Utility (Concept)',
-    tagline: 'A minimal, fast timetable & lab checklist companion designed for St. Thomas Kannur students.',
-    description: 'An experimental offline-first web widget to quickly check daily lecture schedules, KTU syllabus tracking, and lab assignment deadlines without bloated college portals.',
-    stage: 'Experiment',
-    category: 'Student Utility',
-    techStack: ['TypeScript', 'React', 'Local Storage', 'PWA'],
-    githubUrl: 'https://github.com',
+    id: 'rajya-puraskar',
+    title: 'Rajya Puraskar Scout Award',
+    tagline: 'Highest scouting honor at the state level – Kerala',
+    description: 'Awarded the Rajya Puraskar, the highest scouting award in Kerala. Recognized for exceptional leadership, community service, and dedication to scouting values over 10+ years.',
+    stage: 'Shipped',
+    category: 'Leadership & Service',
+    techStack: ['Leadership', 'Community Service', 'Teamwork'],
     highlights: [
-      'Instant load under 100ms with zero ads or tracking',
-      'Custom timetable schedule for CSE Semester 1',
-      'Clean print/export mode for offline KTU exam revision'
+      'Rigorous training and service requirements completed',
+      'Led community service projects and youth development activities',
+      'Developed strong organizational and mentoring skills'
     ],
     featured: true
   },
   {
-    id: 'gemini-tutor-cli',
-    title: 'Terminal AI Concept Explainer',
-    tagline: 'A lightweight CLI bridge that explains complex CS concepts in 3 simple bullet points.',
-    description: 'A tool built using the Gemini API to ask quick questions like "How does stack memory differ from heap?" with zero distractions while coding in the terminal.',
-    stage: 'Concept',
-    category: 'AI / Tooling',
-    techStack: ['Node.js', 'TypeScript', 'Google GenAI SDK'],
-    githubUrl: 'https://github.com',
+    id: 'district-bala-puraskaram',
+    title: 'District Bala Puraskaram',
+    tagline: 'District-level youth award for excellence',
+    description: 'Received the District Bala Puraskaram, a prestigious youth award recognizing achievement and contribution at the district level.',
+    stage: 'Shipped',
+    category: 'Achievement',
+    techStack: ['Excellence', 'Recognition', 'Youth Development'],
     highlights: [
-      'Concise Socratic learning mode for CS topics',
-      'Direct markdown rendering inside the terminal window'
-    ]
+      'Recognized for exceptional achievement in youth activities',
+      'Showcased consistent performance and dedication'
+    ],
+    featured: false
+  },
+  {
+    id: 'launchpad-site',
+    title: 'Personal Digital Garden & Launchpad',
+    tagline: 'React + TypeScript portfolio built from scratch',
+    description: 'A minimalist, high-contrast personal website to document my B.Tech journey at St. Thomas Kannur. Features a Tech Radar, project showcase, and digital garden for learning notes.',
+    stage: 'Shipped',
+    category: 'Web & Design',
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    githubUrl: 'https://github.com/anmol-123456789/Personal-website',
+    liveUrl: 'https://personal-website-anmol-b632.vercel.app/',
+    highlights: [
+      'Zero-clutter, high-contrast minimalist typography',
+      'Interactive Tech Radar to track learning domains',
+      'Profile customizer with local storage persistence',
+      'Integrated digital garden for micro-notes and reflections'
+    ],
+    featured: true
   }
 ];
 
 export const initialNotes: Note[] = [
   {
     id: 'btech-launchpad-mindset',
-    title: 'Why I View B.Tech CSE as a Launchpad, Not Just a Degree',
+    title: 'My B.Tech Journey: More Than Just a Degree',
     slug: 'btech-launchpad-mindset',
-    date: 'Aug 2025',
+    date: 'Aug 2026',
     readTime: '3 min read',
     status: 'Evergreen',
-    category: 'Philosophy & College',
-    excerpt: 'Joining St. Thomas College of Engineering, Kannur is day one of an exploratory expedition. Here is the mindset I am holding onto for the next 4 years.',
-    content: `When people enter B.Tech CSE, there is often an urge to pick a narrow niche immediately or blindly follow the semester syllabus until campus placements arrive.
+    category: 'College & Growth',
+    excerpt: 'Starting at St. Thomas College, Kannur. My approach to making the most of my 4-year engineering journey.',
+    content: `I recently joined the Computer Science department at St. Thomas College of Engineering and Technology, Kannur.
 
-I see it differently. Computer Science is vast—spanning distributed systems, intelligent models, low-level compilers, aesthetic human-computer interfaces, and network infrastructure.
+My goals for the first year:
+1. Build a strong foundation in C programming, data structures, and algorithms
+2. Dive deep into cybersecurity through CTF competitions
+3. Explore AI and web development to understand where my true interest lies
+4. Document everything I learn in my digital garden
+5. Compete in more national-level innovation challenges
 
-My strategy for B.Tech is straightforward:
-1. **Semester 1 & 2 (Broad Exploration)**: Dabble across 4-5 major disciplines. Build tiny, throwaway projects in C, Web, Python, and Linux.
-2. **Learn by Building**: Theory in college makes 10x more sense once you have struggled with a real segmentation fault or a broken API call.
-3. **Document the Journey**: Keep this digital garden updated so I can track my growth from day 1 at STM Kannur to graduation.
-4. **Community**: Find classmates and seniors who love building cool things after college hours.`,
-    tags: ['Mindset', 'BTech CSE', 'STM Kannur', 'Exploration']
+The MOE & AICTE finalist experience showed me that with the right mindset and consistent effort, I can compete at the national level. Now it's about building the skills to back it up.`,
+    tags: ['BTech CSE', 'STM Kannur', 'Mindset']
   },
   {
-    id: 'first-steps-in-c',
-    title: 'What Pointers in C Taught Me About Computer Reality',
-    slug: 'first-steps-in-c',
-    date: 'Aug 2025',
+    id: 'what-i-learned-from-inctf',
+    title: 'What InCTF Taught Me About Cybersecurity',
+    slug: 'what-i-learned-from-inctf',
+    date: 'Aug 2026',
     readTime: '4 min read',
     status: 'Budding',
-    category: 'Systems & Code',
-    excerpt: 'Stepping away from Python/JavaScript abstractions into manual memory management in C. Why it is the best thing for a beginner.',
-    content: `High-level languages spoil us with automatic garbage collection, dynamic arrays, and opaque memory.
+    category: 'Cybersecurity',
+    excerpt: 'Participating in India\'s biggest CTF competition—what I learned and why I\'ll keep going.',
+    content: `InCTF is India's premier Capture The Flag competition. Participating in it was an eye-opening experience.
 
-When our first-year CSE coursework introduced C, pointers felt intimidating. But once I drew memory addresses on physical paper (the stack moving down, the heap growing up, the dereference operator \`*\` fetching the value at a memory mailbox), a lightbulb went off.
+Key takeaways from my first CTF:
+- Web application vulnerabilities are everywhere—understanding them is crucial
+- Cryptography challenges require deep math, but they're fascinating
+- Binary exploitation teaches you how systems work at the lowest level
+- Teamwork makes complex challenges solvable
 
-Key takeaways so far:
-- A pointer is just an integer that holds a memory address.
-- Every \`malloc()\` requires a disciplined \`free()\`—or you leak memory.
-- Segmentation faults are not your enemy; they are the operating system saving you from corrupting another process's data.
+Why I'll keep doing CTFs:
+- They're the best practical way to learn security
+- They teach you to think like an attacker, which makes you a better defender
+- They connect you with an amazing community
 
-Writing C forces you to respect the CPU and RAM. Highly recommend every first-year student to write at least 500 lines of pure C before touching complex frameworks.`,
-    tags: ['C Programming', 'Memory', 'CS Fundamentals']
+I plan to keep participating and eventually become a top-tier cybersecurity professional.`,
+    tags: ['Cybersecurity', 'CTF', 'InCTF']
+  },
+  {
+    id: 'rajya-puraskar-lessons',
+    title: '10 Years of Scouting: Leadership Lessons That Last',
+    slug: 'rajya-puraskar-lessons',
+    date: 'Aug 2026',
+    readTime: '3 min read',
+    status: 'Evergreen',
+    category: 'Leadership',
+    excerpt: 'Receiving the Rajya Puraskar—the highest scout award in Kerala—and what it taught me about leadership.',
+    content: `Scouting has been a 10+ year journey that shaped who I am today.
+
+Winning the Rajya Puraskar (the highest scouting honor in Kerala) was a milestone, but the real value is in what I learned along the way:
+
+1. **Leadership is about service**: A true leader serves the team first.
+2. **Discipline is freedom**: Consistent effort over years beats short bursts of intensity.
+3. **Community matters**: Great things are built by people, not individuals.
+4. **Resilience**: Some challenges take months of effort—but they're worth it.
+
+These lessons apply directly to engineering: building software, working in teams, and solving complex problems.`,
+    tags: ['Leadership', 'Scouting', 'Rajya Puraskar']
   },
   {
     id: 'minimalist-aesthetic-web',
-    title: 'Building an Anti-Slop Personal Website in 2025',
+    title: 'Building a Minimalist Personal Website in 2026',
     slug: 'minimalist-aesthetic-web',
-    date: 'Aug 2025',
+    date: 'Aug 2026',
     readTime: '2 min read',
     status: 'Seedling',
-    category: 'Design & Craft',
-    excerpt: 'Why modern developer portfolios have become noisy, and how to build a clean, readable personal corner on the internet.',
-    content: `Modern tech websites are often crowded with floating 3D spheres, distracting neon gradients, and cookie banners before you can even read a single sentence.
+    category: 'Web Design',
+    excerpt: 'Why I built my portfolio with a clean, minimal aesthetic—and why you should too.',
+    content: `Most developer portfolios are full of distracting animations, floating elements, and loud gradients. I chose a different approach.
 
-For my personal launchpad site, I chose:
-- Crisp typography (Instrument Serif paired with Plus Jakarta Sans & JetBrains Mono)
-- Intentional whitespace and high-contrast readable neutrals
-- Functional interactive components: an exploration radar and a live profile customizer
-- Lightning-fast load times with zero fluff
+My design principles:
+- **Crisp typography**: Clean, readable fonts that scale well
+- **Intentional whitespace**: Let content breathe
+- **High contrast**: Dark mode that's actually readable
+- **Functional interactivity**: Features that help, not distract
 
-Your website is your digital home. Make it calm, fast, and unmistakably yours.`,
+Your website is your digital home on the internet. Make it calm, fast, and unmistakably yours.`,
     tags: ['Web Design', 'Minimalism', 'Typography']
   }
 ];
