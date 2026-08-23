@@ -1,0 +1,6 @@
+{
+  "name": "Personal Portfolio & Tech Launchpad",
+  "description": "A minimalist, aesthetic personal portfolio, tech exploration radar, and digital garden for a B.Tech CSE student at St. Thomas Kannur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
