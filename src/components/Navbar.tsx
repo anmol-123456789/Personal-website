@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Actions (Cmd+K, Theme Toggle) */}
+        {/* Actions (Cmd+K, Theme Toggle) - NO EDIT BUTTON */}
         <div className="flex items-center gap-2.5">
           <button
             onClick={onOpenCommandPalette}
@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Sub-Navbar */}
+      {/* Mobile Sub-Navbar - NO EDIT BUTTON */}
       <div className="md:hidden flex items-center justify-between overflow-x-auto px-4 py-2 border-t border-white/5 scrollbar-none gap-2 bg-[#0D0D0D]">
         {navItems.map((item) => (
           <button
