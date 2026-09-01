@@ -120,27 +120,6 @@ export default function App() {
     localStorage.removeItem('stm_portfolio_notes');
   };
 
-  // Add Domain handler
-  const handleAddDomain = (newDomain: TechDomain) => {
-    const updated = [newDomain, ...domains];
-    setDomains(updated);
-    localStorage.setItem('stm_portfolio_domains', JSON.stringify(updated));
-  };
-
-  // Add Project handler
-  const handleAddProject = (newProj: Project) => {
-    const updated = [newProj, ...projects];
-    setProjects(updated);
-    localStorage.setItem('stm_portfolio_projects', JSON.stringify(updated));
-  };
-
-  // Add Note handler
-  const handleAddNote = (newNote: Note) => {
-    const updated = [newNote, ...notes];
-    setNotes(updated);
-    localStorage.setItem('stm_portfolio_notes', JSON.stringify(updated));
-  };
-
   // Scroll spy to update active section
   useEffect(() => {
     const sectionIds = ['about', 'radar', 'projects', 'garden', 'now', 'connect'];
@@ -210,19 +189,16 @@ export default function App() {
         {/* Tech Exploration Radar (The Launchpad) */}
         <ExplorationRadar
           domains={domains}
-          onAddDomain={handleAddDomain}
         />
 
         {/* Proof of Work & Builds */}
         <ProjectShowcase
           projects={projects}
-          onAddProject={handleAddProject}
         />
 
         {/* Digital Garden & Learning Logs */}
         <DigitalGarden
           notes={notes}
-          onAddNote={handleAddNote}
         />
 
         {/* The /now Page Section */}
