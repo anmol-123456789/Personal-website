@@ -1,131 +1,139 @@
 import React from 'react';
-import { UserProfile } from '../types';
-import { Clock, Book, Code2, Compass, School, Target, Sparkles, Sliders } from 'lucide-react';
+import { Sparkles, Moon, Sun, Sliders, Search, Compass, FolderGit2, BookOpen, Clock, Mail } from 'lucide-react';
+import { isAdmin } from '../utils/admin';
 
-interface NowSectionProps {
-  profile: UserProfile;
+interface NavbarProps {
+  darkMode: boolean;
+  setDarkMode: (val: boolean | ((prev: boolean) => boolean)) => void;
   onOpenCustomizer: () => void;
+  onOpenCommandPalette: () => void;
+  activeSection: string;
+  name: string;
 }
 
-export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomizer }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  darkMode,
+  setDarkMode,
+  onOpenCustomizer,
+  onOpenCommandPalette,
+  activeSection,
+  name
+}) => {
+  const navItems = [
+    { id: 'about', label: 'About', icon: Sparkles },
+    { id: 'radar', label: 'Tech Radar', icon: Compass },
+    { id: 'projects', label: 'Projects', icon: FolderGit2 },
+    { id: 'garden', label: 'Garden', icon: BookOpen },
+    { id: 'now', label: 'Now', icon: Clock },
+    { id: 'connect', label: 'Connect', icon: Mail }
+  ];
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const showAdmin = isAdmin();
+
   return (
-    <section id="now" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/5">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0D0D0D]/90 border-b border-white/5 transition-colors">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 h-18 flex items-center justify-between">
+        {/* Brand / Logo */}
+        <button
+          onClick={() => scrollTo('about')}
+          className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
+          title="Back to top"
+        >
+          <span className="w-8 h-8 rounded-sm bg-white/10 border border-white/20 text-white font-mono-code font-light text-xs flex items-center justify-center transition-all group-hover:bg-white group-hover:text-black">
+            {name.charAt(0).toUpperCase()}
+          </span>
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono-code text-white/40 uppercase tracking-[0.25em] mb-2">
-              <Clock className="w-3.5 h-3.5" />
-              <span>Sequence 05 · The /now Protocol</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs uppercase tracking-[0.25em] font-medium text-white/90 group-hover:text-white transition">
+                {name}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.7)]" title="Active Explorer" />
             </div>
-            <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-white font-serif-display">
-              What I’m Doing Now
-            </h2>
-            <p className="mt-2 text-sm text-white/60 max-w-xl font-light font-sans-body">
-              Inspired by Derek Sivers' /now page movement. A quick pulse on my active focus, reading list, and college life.
-            </p>
+            <div className="text-[10px] font-mono-code tracking-widest text-white/40 uppercase">
+              STM Kannur · CSE '29
+            </div>
           </div>
+        </button>
+
+        {/* Desktop Nav Links */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className={`text-xs uppercase tracking-widest transition-all cursor-pointer ${
+                  isActive
+                    ? 'text-white font-semibold underline underline-offset-8 decoration-white/50'
+                    : 'text-white/60 hover:text-white hover:translate-y-[-1px]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Actions (Cmd+K, Edit Profile - Admin Only, Theme Toggle) */}
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={onOpenCommandPalette}
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono-code text-white/50 bg-[#141414] border border-white/10 hover:border-white/25 hover:text-white transition cursor-pointer"
+            title="Search & Quick Actions (⌘K)"
+          >
+            <Search className="w-3.5 h-3.5 text-white/40" />
+            <span className="text-[11px] uppercase tracking-wider">Search</span>
+            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/70 font-mono">
+              ⌘K
+            </kbd>
+          </button>
+
+          {showAdmin && (
+            <button
+              onClick={onOpenCustomizer}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-wider text-white/70 bg-[#141414] hover:bg-white hover:text-black transition cursor-pointer border border-white/10 hover:border-white"
+              title="Customize your name, links, and bio"
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline text-[11px]">Edit Profile</span>
+            </button>
+          )}
 
           <button
-            onClick={onOpenCustomizer}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer w-fit"
+            onClick={() => setDarkMode(prev => !prev)}
+            className="w-8 h-8 flex items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 border border-white/10 transition cursor-pointer"
+            aria-label="Toggle theme"
+            title={darkMode ? 'Switch Theme' : 'Switch Theme'}
           >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Update Now State</span>
+            {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-white/70" />}
           </button>
         </div>
-
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Card 1: Currently Reading */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
-                  <Book className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Currently Reading</span>
-                </div>
-                <span className="text-[10px] font-mono-code text-white/30">01</span>
-              </div>
-              <h3 className="text-2xl font-light text-white font-serif-display">
-                {profile.currentlyReading.title}
-              </h3>
-              <p className="text-xs font-mono-code text-white/50 mt-1">
-                by {profile.currentlyReading.author}
-              </p>
-              <p className="mt-4 text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
-                "{profile.currentlyReading.note}"
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/5 text-[10px] font-mono-code text-white/35 uppercase tracking-wider">
-              Tech Craft & Mindset
-            </div>
-          </div>
-
-          {/* Card 2: Active Coding Stacks */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
-                  <Code2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Active Coding Focus</span>
-                </div>
-                <span className="text-[10px] font-mono-code text-white/30">02</span>
-              </div>
-              <ul className="space-y-3 mt-2">
-                {profile.nowFocus.coding.map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-xs text-white/80 font-light">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/5 text-[10px] font-mono-code text-white/35 uppercase tracking-wider">
-              Semester 1 Tooling
-            </div>
-          </div>
-
-          {/* Card 3: Campus Life at St. Thomas Kannur */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
-                  <School className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Campus Life @ STM Kannur</span>
-                </div>
-                <span className="text-[10px] font-mono-code text-white/30">03</span>
-              </div>
-              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
-                {profile.nowFocus.campusLife}
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/5 text-[10px] font-mono-code text-white/35 uppercase tracking-wider">
-              St. Thomas College of Engineering, Kannur
-            </div>
-          </div>
-
-          {/* Card 4: Weekly Commitment */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
-                  <Target className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Weekly Commitment</span>
-                </div>
-                <span className="text-[10px] font-mono-code text-white/30">04</span>
-              </div>
-              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
-                {profile.nowFocus.weeklyGoal}
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/5 text-[10px] font-mono-code text-white/35 flex items-center justify-between uppercase tracking-wider">
-              <span>Consistency over cramming</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.6)] animate-pulse" />
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
+
+      {/* Mobile Sub-Navbar */}
+      <div className="md:hidden flex items-center justify-between overflow-x-auto px-4 py-2 border-t border-white/5 scrollbar-none gap-2 bg-[#0D0D0D]">
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => scrollTo(item.id)}
+            className={`whitespace-nowrap px-2.5 py-1 text-[11px] uppercase tracking-wider rounded transition ${
+              activeSection === item.id
+                ? 'text-white font-semibold bg-white/10'
+                : 'text-white/50 hover:text-white'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </header>
   );
 };
