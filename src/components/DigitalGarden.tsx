@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Note, NoteStatus } from '../types';
 import { BookOpen, Search, Plus, X, ArrowUpRight, Calendar, Clock, Tag, Sparkles } from 'lucide-react';
+import { isAdmin } from '../utils/admin';
 
 interface DigitalGardenProps {
   notes: Note[];
@@ -90,6 +91,8 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
     setTags('');
   };
 
+  const showAdmin = isAdmin();
+
   return (
     <section id="garden" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
@@ -108,15 +111,17 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsNewNoteOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Write Note</span>
-            </button>
-          </div>
+          {showAdmin && (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsNewNoteOpen(true)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Write Note</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Search & Tag Filter */}
