@@ -91,7 +91,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
   const showAdmin = isAdmin();
 
   return (
-    <section id="projects" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
+    <section id="projects" className="py-16 sm:py-24 border-b border-white/5 bg-page">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/5">
@@ -112,7 +112,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsAddOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-card hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Project</span>
@@ -130,7 +130,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
               className={`px-3.5 py-1.5 text-xs rounded-full uppercase tracking-wider whitespace-nowrap transition cursor-pointer ${
                 selectedStage === st
                   ? 'bg-white text-black font-semibold shadow-xs'
-                  : 'bg-[#141414] text-white/50 hover:text-white hover:bg-white/10 border border-white/10'
+                  : 'bg-card text-white/50 hover:text-white hover:bg-white/10 border border-white/10'
               }`}
             >
               {st}
@@ -146,7 +146,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
               <div
                 key={project.id}
                 onClick={() => setActiveProjectModal(project)}
-                className="group p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                className="group p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
@@ -226,7 +226,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
         {activeProjectModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
             <div
-              className="w-full max-w-xl rounded-xl bg-[#0F0F0F] border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-xl rounded-xl bg-panel border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -258,7 +258,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   <h4 className="text-[10px] font-mono-code uppercase tracking-[0.2em] text-white/40 mb-1">
                     Description & Motivation
                   </h4>
-                  <p className="leading-relaxed text-xs sm:text-sm text-white/70 font-light bg-[#141414] p-4 rounded-lg border border-white/5">
+                  <p className="leading-relaxed text-xs sm:text-sm text-white/70 font-light bg-card p-4 rounded-lg border border-white/5">
                     {activeProjectModal.description}
                   </p>
                 </div>
@@ -287,7 +287,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     {activeProjectModal.techStack.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded text-xs font-mono-code bg-[#141414] text-white/80 border border-white/10"
+                        className="px-2.5 py-1 rounded text-xs font-mono-code bg-card text-white/80 border border-white/10"
                       >
                         {tech}
                       </span>
@@ -303,7 +303,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                       href={activeProjectModal.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-[#141414] text-white border border-white/10 hover:border-white transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-card text-white border border-white/10 hover:border-white transition"
                     >
                       <Github className="w-3.5 h-3.5" />
                       <span>View GitHub</span>
@@ -327,7 +327,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
             <form
               onSubmit={handleCreate}
-              className="w-full max-w-lg rounded-xl bg-[#0F0F0F] border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-4"
+              className="w-full max-w-lg rounded-xl bg-panel border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-white/5">
                 <div className="flex items-center gap-2">
@@ -355,7 +355,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   placeholder="e.g. Memory Cache Simulator, STM Campus Map"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -367,7 +367,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   <select
                     value={stage}
                     onChange={(e) => setStage(e.target.value as ProjectStage)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none"
                   >
                     <option value="Active Build">Active Build</option>
                     <option value="Experiment">Experiment</option>
@@ -385,7 +385,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     placeholder="e.g. Systems, Web, Tooling"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                   />
                 </div>
               </div>
@@ -399,7 +399,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   placeholder="Short, punchy summary of what it does"
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -412,7 +412,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   placeholder="What problem does it solve? What motivated you to build it?"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -425,7 +425,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   placeholder="e.g. C, Makefile, Linux, React"
                   value={techStack}
                   onChange={(e) => setTechStack(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -438,7 +438,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   placeholder="https://github.com/your-username/repo"
                   value={githubUrl}
                   onChange={(e) => setGithubUrl(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none"
                 />
               </div>
 
