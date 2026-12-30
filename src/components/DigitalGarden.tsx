@@ -94,7 +94,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
   const showAdmin = isAdmin();
 
   return (
-    <section id="garden" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
+    <section id="garden" className="py-16 sm:py-24 border-b border-white/5 bg-page">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/5">
@@ -115,7 +115,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsNewNoteOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-card hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Write Note</span>
@@ -133,7 +133,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
               placeholder="Search essays, technical notes, or topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs rounded-full bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body"
+              className="w-full pl-10 pr-4 py-2 text-xs rounded-full bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body"
             />
           </div>
 
@@ -145,7 +145,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                 className={`px-3 py-1 text-xs rounded-full uppercase tracking-wider whitespace-nowrap transition cursor-pointer ${
                   selectedTag === tag
                     ? 'bg-white text-black font-semibold shadow-xs'
-                    : 'bg-[#141414] text-white/50 hover:text-white hover:bg-white/10 border border-white/10'
+                    : 'bg-card text-white/50 hover:text-white hover:bg-white/10 border border-white/10'
                 }`}
               >
                 {tag}
@@ -162,7 +162,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
               <div
                 key={note.id}
                 onClick={() => setActiveReadingNote(note)}
-                className="group p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+                className="group p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-6"
               >
                 <div className="space-y-2 max-w-2xl">
                   <div className="flex items-center gap-3 text-[11px] font-mono-code text-white/40">
@@ -219,7 +219,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
         {activeReadingNote && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
             <div
-              className="w-full max-w-2xl rounded-xl bg-[#0F0F0F] border border-white/15 shadow-2xl p-6 sm:p-10 relative max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-2xl rounded-xl bg-panel border border-white/15 shadow-2xl p-6 sm:p-10 relative max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -244,7 +244,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                 {activeReadingNote.title}
               </h2>
 
-              <div className="p-4 rounded-lg bg-[#141414] border border-white/5 text-xs text-white/60 italic mb-6 font-serif-display">
+              <div className="p-4 rounded-lg bg-card border border-white/5 text-xs text-white/60 italic mb-6 font-serif-display">
                 "{activeReadingNote.excerpt}"
               </div>
 
@@ -259,7 +259,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   {activeReadingNote.tags.map((t, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded text-xs font-mono-code bg-[#141414] text-white/60 border border-white/10"
+                      className="px-2.5 py-1 rounded text-xs font-mono-code bg-card text-white/60 border border-white/10"
                     >
                       #{t}
                     </span>
@@ -282,7 +282,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
             <form
               onSubmit={handleCreateNote}
-              className="w-full max-w-lg rounded-xl bg-[#0F0F0F] border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-4"
+              className="w-full max-w-lg rounded-xl bg-panel border border-white/15 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-white/5">
                 <div className="flex items-center gap-2">
@@ -310,7 +310,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   placeholder="e.g. My first week learning Linux at STM..."
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -322,7 +322,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as NoteStatus)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none"
                   >
                     <option value="Seedling">🌱 Seedling (Rough draft)</option>
                     <option value="Budding">🌿 Budding (Refining)</option>
@@ -339,7 +339,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                     placeholder="e.g. College, Systems, Web"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                   />
                 </div>
               </div>
@@ -353,7 +353,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   placeholder="Key takeaway or teaser..."
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -367,7 +367,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   placeholder="Write your raw reflections, code snippets, or discoveries..."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export const DigitalGarden: React.FC<DigitalGardenProps> = ({
                   placeholder="e.g. C, Linux, Mindset, Kannur"
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white focus:outline-none focus:border-white/40"
                 />
               </div>
 
