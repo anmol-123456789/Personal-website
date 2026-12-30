@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ profile, onOpenCommandPalette })
   };
 
   return (
-    <footer className="py-16 bg-[#080808] text-white/50 font-sans-body border-t border-white/5">
+    <footer className="py-16 bg-sunken text-white/50 font-sans-body border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-10 border-b border-white/5">
           <div>
