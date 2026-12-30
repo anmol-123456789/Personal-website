@@ -1,3 +1,4 @@
+import { isAdmin } from '../utils/admin';
 import React, { useState, useEffect } from 'react';
 import { Search, Compass, FolderGit2, BookOpen, Clock, Mail, Sliders, Moon, Sun, Copy, Check, ArrowRight, X } from 'lucide-react';
 import { TechDomain, Project, Note } from '../types';
@@ -79,11 +80,11 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150">
       <div
-        className="w-full max-w-xl rounded-2xl bg-[#0F0F0F] border border-white/10 shadow-2xl overflow-hidden text-white"
+        className="w-full max-w-xl rounded-2xl bg-panel border border-white/10 shadow-2xl overflow-hidden text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
-        <div className="flex items-center px-4 border-b border-white/5 bg-[#141414]">
+        <div className="flex items-center px-4 border-b border-white/5 bg-card">
           <Search className="w-4 h-4 text-white/40 shrink-0" />
           <input
             type="text"
@@ -144,6 +145,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 </div>
               </button>
 
+{isAdmin() && (
               <button
                 onClick={() => {
                   onOpenCustomizer();
@@ -156,6 +158,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                   <span>Open Profile & Bio Customizer</span>
                 </div>
               </button>
+)}
 
               <button
                 onClick={handleCopyEmail}
@@ -220,7 +223,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         </div>
 
         {/* Footer Hint */}
-        <div className="px-4 py-2.5 bg-[#141414] border-t border-white/5 text-[10px] font-mono-code text-white/40 flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-card border-t border-white/5 text-[10px] font-mono-code text-white/40 flex items-center justify-between">
           <span>Navigate with click or arrow keys</span>
           <span>ESC to close</span>
         </div>
