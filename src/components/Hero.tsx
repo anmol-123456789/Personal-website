@@ -1,3 +1,4 @@
+import { isAdmin } from '../utils/admin';
 import React, { useState } from 'react';
 import { UserProfile } from '../types';
 import { Compass, Github, Linkedin, Twitter, Mail, ArrowUpRight, Sparkles, MapPin, GraduationCap, ChevronDown, ChevronUp, Terminal, Layers } from 'lucide-react';
@@ -18,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
   };
 
   return (
-    <section id="about" className="border-b border-white/5 bg-[#0D0D0D]">
+    <section id="about" className="border-b border-white/5 bg-page">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
         {/* Left Primary Editorial Section (8 cols) */}
         <div className="lg:col-span-8 p-6 sm:p-12 lg:p-16 lg:border-r border-white/5 flex flex-col justify-between">
@@ -50,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
             </p>
 
             <p className="max-w-lg text-xs sm:text-sm leading-relaxed text-white/40 font-mono-code">
-              Batch {profile.batch} · Navigating early foundational computing, systems, and open-source architecture.
+              {profile.batch} · Navigating early foundational computing, systems, and open-source architecture.
             </p>
           </div>
 
@@ -67,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
 
               <button
                 onClick={() => scrollTo('projects')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#141414] hover:bg-white/10 text-white/80 hover:text-white text-xs uppercase tracking-wider transition border border-white/10 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-card hover:bg-white/10 text-white/80 hover:text-white text-xs uppercase tracking-wider transition border border-white/10 cursor-pointer"
               >
                 <span>View Builds</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
@@ -94,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
         </div>
 
         {/* Right Secondary Panel (4 cols) with Artistic Flair Side Details */}
-        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 bg-[#0F0F0F] flex flex-col justify-between border-t lg:border-t-0 border-white/5">
+        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 bg-panel flex flex-col justify-between border-t lg:border-t-0 border-white/5">
           <div>
             <div className="flex items-center justify-between mb-8">
               <h3 className="text-[11px] uppercase tracking-[0.25em] text-white/40 font-medium">
@@ -205,7 +206,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
 
       {/* Collapsible Manifesto Section */}
       {showManifesto && (
-        <div className="max-w-7xl mx-auto p-6 sm:p-10 border-t border-white/5 bg-[#0F0F0F]/60">
+        <div className="max-w-7xl mx-auto p-6 sm:p-10 border-t border-white/5 bg-panel/60">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-amber-400 rounded-full" />
@@ -213,16 +214,18 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCustomizer }) => {
                 The 4-Year B.Tech Launchpad Manifesto
               </h3>
             </div>
+{isAdmin() && (
             <button
               onClick={onOpenCustomizer}
               className="text-[11px] font-mono-code text-white/40 hover:text-white underline cursor-pointer"
             >
               Customize
             </button>
+)}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {profile.manifesto.map((rule, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-[#141414] border border-white/5">
+              <div key={idx} className="p-4 rounded-lg bg-card border border-white/5">
                 <span className="font-mono-code text-white/30 text-[10px] block mb-2">0{idx + 1}.</span>
                 <p className="text-xs text-white/70 leading-relaxed font-sans-body">{rule}</p>
               </div>
