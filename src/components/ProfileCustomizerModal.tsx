@@ -46,7 +46,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="w-full max-w-2xl rounded-2xl bg-[#0F0F0F] border border-white/10 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto text-white"
+        className="w-full max-w-2xl rounded-2xl bg-panel border border-white/10 shadow-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -57,7 +57,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
         </button>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-9 h-9 rounded-full bg-[#141414] border border-white/10 flex items-center justify-center text-white/70">
+          <div className="w-9 h-9 rounded-full bg-card border border-white/10 flex items-center justify-center text-white/70">
             <Sliders className="w-4 h-4" />
           </div>
           <div>
@@ -86,7 +86,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -98,7 +98,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="text"
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -110,7 +110,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="text"
                   value={formData.college}
                   onChange={(e) => setFormData({ ...formData, college: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -122,7 +122,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="text"
                   value={formData.degree}
                   onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -134,7 +134,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="text"
                   value={formData.batch}
                   onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -146,7 +146,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="text"
                   value={formData.statusTag}
                   onChange={(e) => setFormData({ ...formData, statusTag: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
             </div>
@@ -159,7 +159,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                 rows={3}
                 value={formData.bioShort}
                 onChange={(e) => setFormData({ ...formData, bioShort: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body font-light"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body font-light"
               />
             </div>
           </div>
@@ -178,7 +178,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -190,7 +190,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="url"
                   value={formData.github}
                   onChange={(e) => setFormData({ ...formData, github: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -202,7 +202,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="url"
                   value={formData.linkedin}
                   onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -214,7 +214,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   type="url"
                   value={formData.twitter}
                   onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
             </div>
@@ -237,7 +237,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                     ...formData,
                     currentlyReading: { ...formData.currentlyReading, title: e.target.value }
                   })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                     ...formData,
                     currentlyReading: { ...formData.currentlyReading, author: e.target.value }
                   })}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
                   ...formData,
                   nowFocus: { ...formData.nowFocus, weeklyGoal: e.target.value }
                 })}
-                className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
               />
             </div>
           </div>
