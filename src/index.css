@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+@theme {
+  --color-sunken: #080808;
+  --color-page: #0D0D0D;
+  --color-panel: #0F0F0F;
+  --color-card: #141414;
+  --color-ink: #E0E0E0;
+}
+
+/* Light mode: flip the palette when <html> has no .dark class */
+html:not(.dark) {
+  color-scheme: light;
+  --color-white: #111111;
+  --color-black: #ffffff;
+  --color-sunken: #EDEBE6;
+  --color-page: #FAF9F6;
+  --color-panel: #F3F1EC;
+  --color-card: #FFFFFF;
+  --color-ink: #222222;
+  --color-emerald-950: #a7f3d0; --color-blue-950: #bfdbfe; --color-amber-950: #fde68a;
+  --color-violet-950: #ddd6fe; --color-rose-950: #fecdd3;
+  --color-emerald-300: #047857; --color-emerald-400: #047857;
+  --color-amber-300: #b45309; --color-amber-400: #b45309;
+  --color-violet-300: #6d28d9; --color-violet-400: #6d28d9;
+  --color-blue-300: #1d4ed8; --color-blue-400: #1d4ed8;
+  --color-rose-300: #be123c; --color-rose-400: #be123c;
+}
+html { color-scheme: dark; }
+
 @layer utilities {
   .font-serif-display {
     font-family: 'Instrument Serif', Georgia, serif;
@@ -21,11 +49,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--color-white) 15%, transparent);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: color-mix(in srgb, var(--color-white) 30%, transparent);
 }
 
 .glow-emerald {
@@ -37,3 +65,7 @@
 }
 
 
+
+/* Faint text needs more weight on a light background */
+html:not(.dark) .text-white\/20, html:not(.dark) .text-white\/30 { color: #6b6b6b; }
+html:not(.dark) .text-white\/40, html:not(.dark) .text-white\/50 { color: #565656; }
