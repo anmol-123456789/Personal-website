@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const showAdmin = isAdmin();
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0D0D0D]/90 border-b border-white/5 transition-colors">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-page/90 border-b border-white/5 transition-colors">
       <div className="max-w-6xl mx-auto px-6 sm:px-10 h-18 flex items-center justify-between">
         {/* Brand / Logo */}
         <button
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.7)]" title="Active Explorer" />
             </div>
             <div className="text-[10px] font-mono-code tracking-widest text-white/40 uppercase">
-              STM Kannur · CSE '29
+              STM Kannur · CSE '30
             </div>
           </div>
         </button>
@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2.5">
           <button
             onClick={onOpenCommandPalette}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono-code text-white/50 bg-[#141414] border border-white/10 hover:border-white/25 hover:text-white transition cursor-pointer"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono-code text-white/50 bg-card border border-white/10 hover:border-white/25 hover:text-white transition cursor-pointer"
             title="Search & Quick Actions (⌘K)"
           >
             <Search className="w-3.5 h-3.5 text-white/40" />
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {showAdmin && (
             <button
               onClick={onOpenCustomizer}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-wider text-white/70 bg-[#141414] hover:bg-white hover:text-black transition cursor-pointer border border-white/10 hover:border-white"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-wider text-white/70 bg-card hover:bg-white hover:text-black transition cursor-pointer border border-white/10 hover:border-white"
               title="Customize your name, links, and bio"
             >
               <Sliders className="w-3.5 h-3.5" />
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Mobile Sub-Navbar */}
-      <div className="md:hidden flex items-center justify-between overflow-x-auto px-4 py-2 border-t border-white/5 scrollbar-none gap-2 bg-[#0D0D0D]">
+      <div className="md:hidden flex items-center justify-between overflow-x-auto px-4 py-2 border-t border-white/5 scrollbar-none gap-2 bg-page">
         {navItems.map((item) => (
           <button
             key={item.id}
