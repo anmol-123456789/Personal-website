@@ -12,7 +12,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
   const showAdmin = isAdmin();
 
   return (
-    <section id="now" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
+    <section id="now" className="py-16 sm:py-24 border-b border-white/5 bg-page">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/5">
@@ -32,7 +32,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
           {showAdmin && (
             <button
               onClick={onOpenCustomizer}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#141414] hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer w-fit"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-card hover:bg-white hover:text-black text-white/80 transition border border-white/10 hover:border-white cursor-pointer w-fit"
             >
               <Sliders className="w-3.5 h-3.5" />
               <span>Update Now State</span>
@@ -43,7 +43,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Card 1: Currently Reading */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
+          <div className="p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
@@ -58,7 +58,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
               <p className="text-xs font-mono-code text-white/50 mt-1">
                 by {profile.currentlyReading.author}
               </p>
-              <p className="mt-4 text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
+              <p className="mt-4 text-xs text-white/70 leading-relaxed font-light font-sans-body bg-card p-4 rounded-lg border border-white/5">
                 "{profile.currentlyReading.note}"
               </p>
             </div>
@@ -68,7 +68,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
           </div>
 
           {/* Card 2: Active Coding Stacks */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
+          <div className="p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
@@ -92,7 +92,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
           </div>
 
           {/* Card 3: Campus Life at St. Thomas Kannur */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
+          <div className="p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
@@ -101,7 +101,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
                 </div>
                 <span className="text-[10px] font-mono-code text-white/30">03</span>
               </div>
-              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
+              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-card p-4 rounded-lg border border-white/5">
                 {profile.nowFocus.campusLife}
               </p>
             </div>
@@ -111,7 +111,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
           </div>
 
           {/* Card 4: Weekly Commitment */}
-          <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
+          <div className="p-6 rounded-xl bg-panel border border-white/5 hover:border-white/20 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2 text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em]">
@@ -120,7 +120,7 @@ export const NowSection: React.FC<NowSectionProps> = ({ profile, onOpenCustomize
                 </div>
                 <span className="text-[10px] font-mono-code text-white/30">04</span>
               </div>
-              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-[#141414] p-4 rounded-lg border border-white/5">
+              <p className="text-xs text-white/70 leading-relaxed font-light font-sans-body bg-card p-4 rounded-lg border border-white/5">
                 {profile.nowFocus.weeklyGoal}
               </p>
             </div>
