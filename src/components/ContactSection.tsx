@@ -40,7 +40,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
   };
 
   return (
-    <section id="connect" className="py-16 sm:py-24 border-b border-white/5 bg-[#0D0D0D]">
+    <section id="connect" className="py-16 sm:py-24 border-b border-white/5 bg-page">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="flex items-center gap-2 text-[11px] font-mono-code text-white/40 uppercase tracking-[0.25em] mb-2">
           <Mail className="w-3.5 h-3.5" />
@@ -56,12 +56,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Direct Info Card */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-6 rounded-xl bg-[#0F0F0F] border border-white/5 space-y-6">
+            <div className="p-6 rounded-xl bg-panel border border-white/5 space-y-6">
               <div>
                 <div className="text-[10px] font-mono-code text-white/40 uppercase tracking-[0.2em] mb-2">
                   Primary Transmission
                 </div>
-                <div className="flex items-center justify-between gap-2 p-3 rounded-lg bg-[#141414] border border-white/10">
+                <div className="flex items-center justify-between gap-2 p-3 rounded-lg bg-card border border-white/10">
                   <span className="text-xs font-mono-code text-white truncate">
                     {profile.email}
                   </span>
@@ -93,7 +93,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     href={profile.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-[#141414] text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-card text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -104,7 +104,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-[#141414] text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-card text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
                   >
                     <Linkedin className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
@@ -115,7 +115,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     href={profile.twitter}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-[#141414] text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-mono-code uppercase tracking-wider bg-card text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition"
                   >
                     <Twitter className="w-3.5 h-3.5" />
                     <span>X</span>
@@ -129,7 +129,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSendMessage}
-              className="p-6 sm:p-8 rounded-xl bg-[#0F0F0F] border border-white/5 space-y-4"
+              className="p-6 sm:p-8 rounded-xl bg-panel border border-white/5 space-y-4"
             >
               <div className="flex items-center gap-2 pb-3 border-b border-white/5">
                 <Sparkles className="w-4 h-4 text-emerald-400" />
@@ -149,7 +149,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     placeholder="e.g. Rahul / Senior / Dev"
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                   />
                 </div>
 
@@ -162,7 +162,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     placeholder="name@example.com"
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40"
                   />
                 </div>
               </div>
@@ -177,7 +177,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                   placeholder="Hey, loved your tech radar. Want to collaborate on a project or share some CSE tips?"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#141414] border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body font-light"
+                  className="w-full px-3 py-2 text-xs rounded-lg bg-card border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-white/40 font-sans-body font-light"
                 />
               </div>
 
@@ -188,7 +188,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                       Opening your mail client!
                     </span>
                   ) : (
-                    <span>Direct client-side mailto trigger</span>
+                    <span>Opens in your email app</span>
                   )}
                 </div>
 
