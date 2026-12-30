@@ -33,13 +33,13 @@ export const InitialLoader: React.FC<InitialLoaderProps> = ({ name }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#080808] text-white transition-opacity duration-500 ease-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-sunken text-white transition-opacity duration-500 ease-out ${
         isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <div className="w-full max-w-sm px-6 flex flex-col items-center">
         {/* Terminal / Code Icon Header */}
-        <div className="w-12 h-12 rounded-lg bg-[#141414] border border-white/10 flex items-center justify-center mb-6 shadow-2xl">
+        <div className="w-12 h-12 rounded-lg bg-card border border-white/10 flex items-center justify-center mb-6 shadow-2xl">
           <Terminal className="w-5 h-5 text-white/80 animate-pulse" />
         </div>
 
@@ -52,7 +52,7 @@ export const InitialLoader: React.FC<InitialLoaderProps> = ({ name }) => {
             {name || 'Adarsh'}
           </h1>
           <div className="text-[10px] font-mono-code text-white/50 tracking-wider">
-            St. Thomas College of Engg. Kannur · CSE '29
+            St. Thomas College of Engg. Kannur · CSE '30
           </div>
         </div>
 
