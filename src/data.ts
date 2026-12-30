@@ -12,7 +12,7 @@ export const initialProfile: UserProfile = {
   email: '3donlinestudios@gmail.com',
   github: 'https://github.com/anmol-123456789',
   linkedin: 'https://linkedin.com/in/anmol-nambiar-4188b53a2',
-  twitter: 'https://x.com/yourhandle',
+  twitter: '',
   bioShort: 'First-year Computer Science student at St. Thomas College, Kannur. National finalist at MOE & AICTE Student Innovation Marathon. Rajya Puraskar scout awardee. Passionate about cybersecurity, CTFs, and building impactful tech solutions.',
   manifesto: [
     'B.Tech is a sandbox, not a syllabus checklist. Real learning happens outside the classroom.',
@@ -74,7 +74,7 @@ export const initialDomains: TechDomain[] = [
     id: 'ai-llms',
     name: 'AI, LLMs & Intelligent Agents',
     category: 'Artificial Intelligence',
-    status: 'Curious',
+    status: 'Deeply Curious',
     excitementLevel: 3,
     summary: 'Understanding foundation models and building AI-augmented tools.',
     whyInterested: 'AI is transforming software engineering—knowing how to leverage it is essential.',
@@ -93,7 +93,6 @@ export const initialProjects: Project[] = [
     stage: 'Shipped',
     category: 'Innovation & Pitching',
     techStack: ['Problem Solving', 'Prototyping', 'Presentation'],
-    liveUrl: '#',
     highlights: [
       'Top finalist among thousands of teams nationally',
       'Presented to industry experts and academic leaders',
