@@ -20,7 +20,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('stm_portfolio_theme');
       if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return true;
     }
     return false;
   });
@@ -162,7 +162,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-[#E0E0E0] dark:bg-[#0D0D0D] dark:text-[#E0E0E0] selection:bg-white selection:text-black transition-colors duration-200 font-sans-body">
+    <div className="min-h-screen bg-page text-ink dark:bg-page dark:text-ink selection:bg-white selection:text-black transition-colors duration-200 font-sans-body">
       {/* Initial Minimalist Boot Loader */}
       <InitialLoader name={profile.name} />
 
